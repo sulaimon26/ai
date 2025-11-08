@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luxury Product Gallery</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+      --text: #111;
+      --card-bg: rgba(255, 255, 255, 0.3);
+      --accent: #6a5acd;
+    }
+
+    body.dark {
+      --bg: linear-gradient(135deg, #1f1b24 0%, #121212 100%);
+      --text: #fff;
+      --card-bg: rgba(255, 255, 255, 0.08);
+      --accent: #c7b8ff;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Poppins", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      transition: 0.5s ease;
+    }
+
+    header {
+      display: flex;
+      justify-content: flex-end;
+      padding: 25px 40px;
+    }
+
+    .theme-toggle {
+      cursor: pointer;
+      font-size: 22px;
+      border: none;
+      background: none;
+      color: var(--text);
+      transition: 0.4s;
+    }
+
+    .theme-toggle:hover {
+      transform: scale(1.2);
+    }
+
+    .gallery {
+      max-width: 1100px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 35px;
+      padding: 60px 20px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 18px;
+      padding: 22px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fade-in 1s forwards;
+    }
+
+    .card:nth-child(2) { animation-delay: 0.2s; }
+    .card:nth-child(3) { animation-delay: 0.4s; }
+
+    @keyframes fade-in {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card:hover {
+      transform: translateY(-15px) scale(1.05);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+    }
+
+    .card img {
+      width: 100%;
+      border-radius: 14px;
+      margin-bottom: 12px;
+    }
+
+    .card h3 {
+      margin: 10px 0 4px;
+      font-weight: 600;
+    }
+
+    .price {
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 10px 18px;
+      background: var(--accent);
+      color: white;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .btn:hover { opacity: 0.8; }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <button class="theme-toggle" id="themeToggle">🌙</button>
+  </header>
+
+  <div class="gallery">
+    <div class="card">
+      <img src="https://i.imgur.com/TF7bT9Y.jpeg" alt="Product 1" />
+      <h3>Royal Sneakers</h3>
+      <p class="price">$89.99</p>
+      <a href="#" class="btn">Buy Now</a>
+    </div>
+
+    <div class="card">
+      <img src="https://i.imgur.com/2vqDwgO.jpeg" alt="Product 2" />
+      <h3>Luxury Watch</h3>
+      <p class="price">$249.99</p>
+      <a href="#" class="btn">Buy Now</a>
+    </div>
+
+    <div class="card">
+      <img src="https://i.imgur.com/XxQm9wO.jpeg" alt="Product 3" />
+      <h3>Elegant Perfume</h3>
+      <p class="price">$59.99</p>
+      <a href="#" class="btn">Buy Now</a>
+    </div>
+  </div>
+
+  <script>
+    const toggle = document.getElementById("themeToggle");
+    toggle.addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+      toggle.textContent = document.body.classList.contains("dark") ? "☀️" : "🌙";
+    });
+  </script>
+
+</body>
+</html>
